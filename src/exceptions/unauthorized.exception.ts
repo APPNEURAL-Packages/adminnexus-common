@@ -1,8 +1,7 @@
-import { HttpStatus } from '@nestjs/common';
-import { ApplicationException } from './application.exception';
+import { UnauthorizedException } from '@nestjs/common';
 
-export class UnauthorizedException extends ApplicationException {
-  constructor(message = 'Authentication required.') {
-    super(message, HttpStatus.UNAUTHORIZED);
+export class CustomUnauthorizedException extends UnauthorizedException {
+  constructor(message = 'Unauthorized access') {
+    super(message);
   }
 }

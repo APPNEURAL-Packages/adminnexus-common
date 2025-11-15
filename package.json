@@ -1,22 +1,31 @@
 {
-  "name": "adminnexus-common",
+  "name": "@appneural/adminnexus-common",
   "version": "1.0.0",
-  "description": "adminnexus-common is a shared core package used across all AdminNexus microservices.  It contains common code, shared types, constants, utilities, guards, decorators, DTOs, schemas, helpers, logging, error handlers, etc. — basically everything that should NOT be repeated in 76 services.",
-  "main": "index.js",
-  "directories": {
-    "doc": "docs"
-  },
+  "description": "Shared NestJS utilities, decorators, guards, DTOs, Kafka + Mongo helpers and logging for every AdminNexus microservice.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "type": "commonjs",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "tsc -p tsconfig.json",
+    "watch": "tsc -w",
+    "prepublishOnly": "npm run build"
   },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "nestjs",
+    "adminnexus",
+    "common",
+    "shared",
+    "microservices"
+  ],
+  "author": "AdminNexus Team",
+  "license": "ISC",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/APPNEURAL-Packages/adminnexus-common.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
   "bugs": {
     "url": "https://github.com/APPNEURAL-Packages/adminnexus-common/issues"
   },
@@ -24,12 +33,19 @@
   "dependencies": {
     "@nestjs/common": "^11.1.9",
     "@nestjs/core": "^11.1.9",
-    "@nestjs/microservices": "^11.1.9",
-    "@types/express": "^5.0.5",
-    "express": "^5.1.0",
+    "@nestjs/mongoose": "^11.0.3",
+    "@nestjs/swagger": "^11.2.1",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.2",
     "kafkajs": "^2.2.4",
-    "mongodb": "^7.0.0",
+    "mongoose": "^7.0.0",
+    "pino": "^9.0.0",
     "reflect-metadata": "^0.2.2",
-    "rxjs": "^7.8.2"
+    "rxjs": "^7.8.2",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.3.3"
   }
 }
