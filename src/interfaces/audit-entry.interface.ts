@@ -1,8 +1,13 @@
 export interface AuditEntry {
   id: string;
-  actorId: string;
+  tenantId: string;
+  orgId?: string;
+  actorId?: string;
   action: string;
-  target?: string;
-  occurredAt: string;
-  metadata?: Record<string, unknown>;
+  entityType: string;
+  entityId: string;
+  ip?: string;
+  userAgent?: string;
+  createdAt: Date;
+  metadata?: Record<string, any>;
 }

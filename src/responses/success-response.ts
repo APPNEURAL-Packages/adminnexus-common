@@ -1,7 +1,7 @@
-import { BaseResponse } from '../dtos/base-response.dto';
+import { BaseResponseDto } from '../dto/base-response.dto';
 
-export class SuccessResponse<T> extends BaseResponse<T> {
-  constructor(data: T, message = 'OK') {
-    super(true, data, message);
+export class SuccessResponse<T> extends BaseResponseDto<T> {
+  constructor(data: T, message = 'OK', requestId?: string) {
+    super(BaseResponseDto.ok(data, message, requestId));
   }
 }

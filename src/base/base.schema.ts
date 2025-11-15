@@ -1,30 +1,49 @@
-/**
- * Contract all persistence schemas must implement so that infrastructure
- * layers can reason about tenant boundaries and audit metadata.
- */
-export interface BaseSchema<TId = string> {
-  id: TId;
-  tenantId: string;
-  createdAt: Date;
-  updatedAt: Date;
-  createdBy?: string | null;
-  updatedBy?: string | null;
-  version?: number;
-}
+import { Schema, SchemaOptions } from 'mongoose';
+import { METADATA } from '../constants/common.constants';
+
+const defaultOptions: SchemaOptions = {
+  timestamps: {
+    createdAt: METADATA.CREATED_AT,
+    updatedAt: METADATA.UPDATED_AT,
+  },
+  versionKey: METADATA.VERSION,
+};
 
 /**
- * Helper to build schema definitions with sane defaults.
+ * Creates a standard base schema with timestamps and versioning.
+ *
+ * Usage:
+ *   const IdentitySchema = createBaseSchema(
+ *     {
+ *       tenantId: { type: String, required: true, index: true },
+ *       ...
+ *     },
+ *   );
  */
-type BaseSchemaWithoutId = Omit<BaseSchema, 'id'>;
+export const createBaseSchema = (
+  definition: Record<string, any>,
+  options: SchemaOptions = {},
+): Schema => {
+  const schema = new Schema(
+    {
+      ...definition,
+      [METADATA.DELETED_AT]: {
+        type: Date,
+        default: null,
+      },
+    },
+    {
+      ...defaultOptions,
+      ...options,
+    },
+  );
 
-export const buildBaseSchema = <T extends Record<string, unknown>>(
-  attributes: T,
-): T & Record<keyof BaseSchemaWithoutId, unknown> => ({
-  ...attributes,
-  tenantId: { type: String, index: true, required: true },
-  createdAt: { type: Date, default: () => new Date(), required: true },
-  updatedAt: { type: Date, default: () => new Date(), required: true },
-  createdBy: { type: String, required: false },
-  updatedBy: { type: String, required: false },
-  version: { type: Number, default: 0 },
-});
+  // Common query helpers
+  schema.methods.toJSON = function () {
+    const obj = this.toObject();
+    // Optionally remove internal fields here if you want
+    return obj;
+  };
+
+  return schema;
+};

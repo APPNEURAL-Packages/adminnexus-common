@@ -1,6 +1,6 @@
 export enum TokenType {
   ACCESS = 'ACCESS',
   REFRESH = 'REFRESH',
-  ID = 'ID',
-  DEVICE = 'DEVICE',
+  RESET_PASSWORD = 'RESET_PASSWORD',
+  VERIFY_EMAIL = 'VERIFY_EMAIL',
 }

@@ -1,8 +1,22 @@
-import { createHash, randomBytes } from 'crypto';
+import * as crypto from 'crypto';
 
-export const hash = (value: string) =>
-  createHash('sha256')
-    .update(value)
-    .digest('hex');
+export const hashPassword = async (
+  password: string,
+  salt?: string,
+): Promise<{ hash: string; salt: string }> => {
+  const usedSalt = salt || crypto.randomBytes(16).toString('hex');
+  const hash = crypto
+    .pbkdf2Sync(password, usedSalt, 10000, 64, 'sha512')
+    .toString('hex');
 
-export const generateSalt = (bytes = 16) => randomBytes(bytes).toString('hex');
+  return { hash, salt: usedSalt };
+};
+
+export const verifyPassword = async (
+  password: string,
+  hash: string,
+  salt: string,
+): Promise<boolean> => {
+  const { hash: verifyHash } = await hashPassword(password, salt);
+  return verifyHash === hash;
+};

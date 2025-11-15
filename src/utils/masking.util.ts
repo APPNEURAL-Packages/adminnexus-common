@@ -1,22 +1,12 @@
-export const maskEmail = (email: string) => {
+export const maskEmail = (email?: string): string | undefined => {
+  if (!email || !email.includes('@')) return email;
   const [local, domain] = email.split('@');
-  if (!local || !domain) {
-    return email;
-  }
-
-  const maskedLocal = `${local[0]}***${local.slice(-1)}`;
-  return `${maskedLocal}@${domain}`;
+  if (local.length <= 2) return `**@${domain}`;
+  return `${local[0]}***${local[local.length - 1]}@${domain}`;
 };
 
-export const maskPhone = (phone: string) => {
-  if (!phone) {
-    return phone;
-  }
-
-  const digits = phone.replace(/\D/g, '');
-  if (digits.length <= 4) {
-    return '*'.repeat(digits.length);
-  }
-
-  return digits.slice(-4).padStart(digits.length, '*');
+export const maskPhone = (phone?: string): string | undefined => {
+  if (!phone || phone.length < 4) return phone;
+  const visible = phone.slice(-4);
+  return `***${visible}`;
 };

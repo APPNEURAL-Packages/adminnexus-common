@@ -1,6 +1,6 @@
 export enum MfaType {
-  SMS = 'SMS',
-  EMAIL = 'EMAIL',
   TOTP = 'TOTP',
+  SMS_OTP = 'SMS_OTP',
+  EMAIL_OTP = 'EMAIL_OTP',
   PUSH = 'PUSH',
 }

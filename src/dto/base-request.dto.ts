@@ -1,15 +1,19 @@
-import { ApiPropertyOptional } from '@nestjs/swagger';
+import { IsOptional, IsString } from 'class-validator';
 
 export class BaseRequestDto {
-  @ApiPropertyOptional({
-    description: 'Correlation ID provided by the caller',
-    example: 'b5d2c1e6-8f3a-4f4c-9b54-2ed0c1a4f7d2',
-  })
+  @IsOptional()
+  @IsString()
   requestId?: string;
 
-  constructor(partial?: Partial<BaseRequestDto>) {
-    if (partial) {
-      Object.assign(this, partial);
-    }
-  }
+  @IsOptional()
+  @IsString()
+  tenantId?: string;
+
+  @IsOptional()
+  @IsString()
+  orgId?: string;
+
+  @IsOptional()
+  @IsString()
+  actorId?: string; // current user id
 }

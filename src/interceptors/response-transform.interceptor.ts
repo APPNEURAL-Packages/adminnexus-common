@@ -1,14 +1,29 @@
-import { CallHandler, ExecutionContext, Injectable, NestInterceptor } from '@nestjs/common';
+import {
+  CallHandler,
+  ExecutionContext,
+  Injectable,
+  NestInterceptor,
+} from '@nestjs/common';
 import { Observable, map } from 'rxjs';
-import { BaseResponseDto } from '../dto';
+import { BaseResponseDto } from '../dto/base-response.dto';
 
 @Injectable()
-export class ResponseTransformInterceptor<T>
-  implements NestInterceptor<T, BaseResponseDto<T>>
-{
-  intercept(_: ExecutionContext, next: CallHandler<T>): Observable<BaseResponseDto<T>> {
+export class ResponseTransformInterceptor implements NestInterceptor {
+  intercept(
+    context: ExecutionContext,
+    next: CallHandler,
+  ): Observable<any> {
+    const request = context.switchToHttp().getRequest();
+    const requestId =
+      request.headers['x-request-id'] || request.headers['request-id'];
+
     return next.handle().pipe(
-      map((data) => new BaseResponseDto<T>(true, data, 'Request completed successfully')),
+      map((data) => {
+        if (data instanceof BaseResponseDto) {
+          return data;
+        }
+        return BaseResponseDto.ok(data, 'OK', requestId);
+      }),
     );
   }
 }

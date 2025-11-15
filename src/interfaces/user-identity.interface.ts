@@ -1,10 +1,16 @@
 import { UserStatus } from '../enums/user-status.enum';
+import { VerificationStatus } from '../enums/verification-status.enum';
 
 export interface UserIdentity {
   id: string;
-  email: string;
   tenantId: string;
+  orgId?: string;
+  primaryEmail?: string;
+  primaryPhone?: string;
+  username?: string;
   status: UserStatus;
-  roles?: string[];
-  metadata?: Record<string, unknown>;
+  emailVerificationStatus?: VerificationStatus;
+  phoneVerificationStatus?: VerificationStatus;
+  createdAt: Date;
+  updatedAt: Date;
 }

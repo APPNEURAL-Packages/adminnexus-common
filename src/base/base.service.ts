@@ -1,55 +1,22 @@
-import { BaseRepository } from './base.repository';
-import { BaseEntity } from './base.entity';
-import { TenantQueryOptions } from '../interfaces/query-options.interface';
-import { DeepPartial } from '../interfaces/types';
-import { NotFoundException, ForbiddenException } from '../exceptions';
+import { Injectable } from '@nestjs/common';
+import { CommonLoggerService } from '../logger/common-logger.service';
+import { RequestContext } from '../interfaces/request-context.interface';
 
-/**
- * Tenant-aware domain service giving concrete services a safe foundation.
- */
-export abstract class BaseService<TEntity extends BaseEntity> {
-  protected constructor(protected readonly repository: BaseRepository<TEntity>) {}
+@Injectable()
+export class BaseService {
+  protected context?: RequestContext;
 
-  async findByIdOrFail(id: string, tenant: TenantQueryOptions): Promise<TEntity> {
-    const entity = await this.repository.findById(id, tenant);
-    if (!entity) {
-      throw new NotFoundException(`${this.repository.entityName} not found`);
-    }
-    this.ensureTenantAccess(entity, tenant);
-    return entity;
+  constructor(protected readonly logger: CommonLoggerService) {}
+
+  setContext(context: RequestContext) {
+    this.context = context;
   }
 
-  async list(
-    options: Parameters<BaseRepository<TEntity>['findMany']>[0],
-    tenant: TenantQueryOptions,
-  ): Promise<[TEntity[], number]> {
-    return this.repository.findMany(options, tenant);
+  protected log(message: any) {
+    this.logger.log(message, this.constructor.name);
   }
 
-  async create(
-    payload: DeepPartial<TEntity>,
-    tenant: TenantQueryOptions,
-  ): Promise<TEntity> {
-    return this.repository.create(payload, tenant);
-  }
-
-  async update(
-    id: string,
-    payload: DeepPartial<TEntity>,
-    tenant: TenantQueryOptions,
-  ): Promise<TEntity> {
-    await this.findByIdOrFail(id, tenant);
-    return this.repository.update(id, payload, tenant);
-  }
-
-  async delete(id: string, tenant: TenantQueryOptions): Promise<void> {
-    await this.findByIdOrFail(id, tenant);
-    await this.repository.softDelete(id, tenant);
-  }
-
-  protected ensureTenantAccess(entity: TEntity, tenant: TenantQueryOptions): void {
-    if (entity.tenantId !== tenant.tenantId) {
-      throw new ForbiddenException('Cross-tenant access is not allowed.');
-    }
+  protected error(message: any, trace?: string) {
+    this.logger.error(message, trace, this.constructor.name);
   }
 }
