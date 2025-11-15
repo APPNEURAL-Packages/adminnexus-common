@@ -6,7 +6,7 @@ import {
 } from '@nestjs/common';
 import { map, Observable } from 'rxjs';
 import { ApiResponseDto } from '../responses';
-import { RequestContextService } from '../context/request-context.service';
+import { RequestContextService } from '../providers/request-context.service';
 
 @Injectable()
 export class TransformResponseInterceptor<T>

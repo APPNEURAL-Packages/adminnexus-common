@@ -1,7 +1,7 @@
 import { AsyncLocalStorage } from 'async_hooks';
 import { Injectable } from '@nestjs/common';
 import { randomUUID } from 'crypto';
-import { RequestContext } from './request-context.interface';
+import { RequestContext } from '../interfaces/request-context.interface';
 
 @Injectable()
 export class RequestContextService {

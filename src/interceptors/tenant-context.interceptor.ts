@@ -5,7 +5,7 @@ import {
   NestInterceptor,
 } from '@nestjs/common';
 import { Observable } from 'rxjs';
-import { RequestContextService } from '../context/request-context.service';
+import { RequestContextService } from '../providers/request-context.service';
 
 @Injectable()
 export class TenantContextInterceptor implements NestInterceptor {
