@@ -54,7 +54,10 @@ export abstract class MongooseTenantRepository<
     const items = await query.lean().exec();
     const total = await this.model.countDocuments(filter).exec();
 
-    return [items.map((item) => this.attachId(item as TEntity) as TEntity), total];
+    return [
+      items.map((item) => this.attachId(item as unknown as TEntity) as TEntity),
+      total,
+    ];
   }
 
   async create(entity: DeepPartial<TEntity>, tenant: TenantQueryOptions): Promise<TEntity> {

@@ -9,6 +9,3 @@ export const APP_ENVIRONMENTS = {
 
 export const DEFAULT_REQUEST_TIMEOUT_MS = 5_000;
 export const DEFAULT_PAGE_SIZE = 20;
-export const REQUEST_ID_HEADER = 'x-request-id';
-export const TENANT_HEADER = 'x-tenant-id';
-export const ORG_HEADER = 'x-org-id';

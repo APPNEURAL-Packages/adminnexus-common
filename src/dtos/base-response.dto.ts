@@ -23,7 +23,6 @@ export class BaseResponse<T> {
   @ApiProperty({
     description: 'Additional metadata provided with the response',
     required: false,
-    type: 'object',
     example: { page: 1, limit: 20 },
   })
   metadata?: Record<string, unknown>;
