@@ -1,0 +1,35 @@
+{
+  "name": "adminnexus-common",
+  "version": "1.0.0",
+  "description": "adminnexus-common is a shared core package used across all AdminNexus microservices.  It contains common code, shared types, constants, utilities, guards, decorators, DTOs, schemas, helpers, logging, error handlers, etc. — basically everything that should NOT be repeated in 76 services.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/APPNEURAL-Packages/adminnexus-common.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/APPNEURAL-Packages/adminnexus-common/issues"
+  },
+  "homepage": "https://github.com/APPNEURAL-Packages/adminnexus-common#readme",
+  "dependencies": {
+    "@nestjs/common": "^11.1.9",
+    "@nestjs/core": "^11.1.9",
+    "@nestjs/microservices": "^11.1.9",
+    "@types/express": "^5.0.5",
+    "express": "^5.1.0",
+    "kafkajs": "^2.2.4",
+    "mongodb": "^7.0.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  }
+}
