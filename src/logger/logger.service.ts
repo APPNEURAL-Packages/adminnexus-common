@@ -1,5 +1,5 @@
+import { RequestContextService } from './../providers/request-context.service';
 import { Injectable, Logger, LoggerService as NestLoggerService } from '@nestjs/common';
-import { RequestContextService } from '../context/request-context.service';
 
 @Injectable()
 export class LoggerService implements NestLoggerService {
