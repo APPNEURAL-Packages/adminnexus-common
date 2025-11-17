@@ -6,9 +6,9 @@ import {
   HttpStatus,
 } from '@nestjs/common';
 import { Request, Response } from 'express';
-import { ErrorResponseDto } from '../responses';
-import { RequestContextService } from '../context/request-context.service';
+import { RequestContextService } from '../providers/request-context.service';
 import { LoggerService } from '../logger/logger.service';
+import { ErrorResponseDto } from '../responses/error-response.dto';
 
 @Catch()
 export class HttpExceptionFilter implements ExceptionFilter {
@@ -35,7 +35,7 @@ export class HttpExceptionFilter implements ExceptionFilter {
     payload.statusCode = status;
     payload.message = errorMessage;
     payload.errorCode = this.mapStatusToErrorCode(status);
-    payload.correlationId = this.context.getCorrelationId() ?? request.id ?? 'unknown';
+    payload.correlationId = this.context.getCorrelationId() ?? 'unknown';
     payload.timestamp = new Date().toISOString();
 
     this.logger.error(errorMessage, {
