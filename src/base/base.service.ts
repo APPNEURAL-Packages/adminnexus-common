@@ -2,7 +2,7 @@ import { BaseRepository } from './base.repository';
 import { BaseEntity } from './base.entity';
 import { TenantQueryOptions } from '../interfaces/query-options.interface';
 import { DeepPartial } from '../interfaces/types';
-import { NotFoundException, CustomForbiddenException } from '../exceptions';
+import { NotFoundException, ForbiddenException } from '../exceptions';
 
 /**
  * Tenant-aware domain service giving concrete services a safe foundation.
@@ -49,7 +49,7 @@ export abstract class BaseService<TEntity extends BaseEntity> {
 
   protected ensureTenantAccess(entity: TEntity, tenant: TenantQueryOptions): void {
     if (entity.tenantId !== tenant.tenantId) {
-      throw new CustomForbiddenException('Cross-tenant access is not allowed.');
+      throw new ForbiddenException('Cross-tenant access is not allowed.');
     }
   }
 }

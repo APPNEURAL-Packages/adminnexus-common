@@ -36,5 +36,4 @@ export * from './middleware';
 export * from './kafka';
 export * from './mongo';
 export * from './responses';
-export * from './context';
 export * from './providers';

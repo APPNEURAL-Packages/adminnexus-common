@@ -1,7 +1,7 @@
 import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { PERMISSIONS_KEY } from '../decorators';
-import { CustomForbiddenException } from '../exceptions';
+import { ForbiddenException } from '../exceptions';
 
 @Injectable()
 export class AbacGuard implements CanActivate {
@@ -20,14 +20,14 @@ export class AbacGuard implements CanActivate {
 
     const { user } = context.switchToHttp().getRequest();
     if (!user?.permissions) {
-      throw new CustomForbiddenException('User permissions missing.');
+      throw new ForbiddenException('User permissions missing.');
     }
 
     const allowed = permissions.every((permission) =>
       user.permissions.includes(permission),
     );
     if (!allowed) {
-      throw new CustomForbiddenException('Insufficient permission scope.');
+      throw new ForbiddenException('Insufficient permission scope.');
     }
 
     return true;

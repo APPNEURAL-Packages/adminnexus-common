@@ -6,3 +6,5 @@ export * from './forbidden.exception';
 export * from './conflict.exception';
 export * from './exception-codes.enum';
 export * from './not-found.exception';
+export * from './application.exception';
+export * from './domain-conflict.exception';

@@ -1,4 +1,9 @@
-import { CallHandler, ExecutionContext, Injectable, NestInterceptor } from '@nestjs/common';
+import {
+  CallHandler,
+  ExecutionContext,
+  Injectable,
+  NestInterceptor,
+} from '@nestjs/common';
 import { Observable, tap } from 'rxjs';
 import { LoggerService } from '../logger/logger.service';
 
@@ -7,14 +12,24 @@ export class LoggingInterceptor implements NestInterceptor {
   constructor(private readonly logger: LoggerService) {}
 
   intercept(context: ExecutionContext, next: CallHandler): Observable<any> {
-    const request = context.switchToHttp().getRequest();
+    const now = Date.now();
+    const http = context.switchToHttp();
+    const request = http.getRequest();
     const { method, url } = request;
-    const start = Date.now();
-
+    this.logger.log(`Incoming request ${method} ${url}`, LoggingInterceptor.name);
     return next.handle().pipe(
-      tap(() => {
-        const duration = Date.now() - start;
-        this.logger.info(`Handled ${method} ${url} in ${duration}ms`);
+      tap({
+        next: () =>
+          this.logger.log(
+            `Request ${method} ${url} completed in ${Date.now() - now}ms`,
+            LoggingInterceptor.name,
+          ),
+        error: (err) =>
+          this.logger.error(
+            `Request ${method} ${url} failed in ${Date.now() - now}ms`,
+            err instanceof Error ? err.stack : undefined,
+            LoggingInterceptor.name,
+          ),
       }),
     );
   }

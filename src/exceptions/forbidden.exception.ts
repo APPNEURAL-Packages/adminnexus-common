@@ -1,7 +1,8 @@
-import { ForbiddenException } from '@nestjs/common';
+import { HttpStatus } from '@nestjs/common';
+import { ApplicationException } from './application.exception';
 
-export class CustomForbiddenException extends ForbiddenException {
-  constructor(message = 'Forbidden resource') {
-    super(message);
+export class ForbiddenException extends ApplicationException {
+  constructor(message = 'Permission denied.') {
+    super(message, HttpStatus.FORBIDDEN);
   }
 }

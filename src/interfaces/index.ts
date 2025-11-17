@@ -7,3 +7,6 @@ export * from './org-context.interface';
 export * from './request-context.interface';
 export * from './tenant-context.interface';
 export * from './user-identity.interface';
+export * from './query-options.interface';
+export * from './types';
+export * from './infrastructure';

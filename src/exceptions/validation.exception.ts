@@ -1,7 +1,8 @@
-import { BadRequestException } from '@nestjs/common';
+import { HttpStatus } from '@nestjs/common';
+import { ApplicationException } from './application.exception';
 
-export class ValidationException extends BadRequestException {
-  constructor(message = 'Validation failed', public readonly errors?: unknown) {
-    super({ message, errors });
+export class ValidationException extends ApplicationException {
+  constructor(message = 'Validation failed.') {
+    super(message, HttpStatus.UNPROCESSABLE_ENTITY);
   }
 }
