@@ -5,7 +5,7 @@ import {
   NestInterceptor,
 } from '@nestjs/common';
 import { Observable, map } from 'rxjs';
-import { BaseResponseDto } from '../dto/base-response.dto';
+import { BaseResponseDto } from '../dtos/base-response.dto';
 
 @Injectable()
 export class ResponseTransformInterceptor implements NestInterceptor {

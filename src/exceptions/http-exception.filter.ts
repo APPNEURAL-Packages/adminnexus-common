@@ -5,7 +5,7 @@ import {
   HttpException,
   HttpStatus,
 } from '@nestjs/common';
-import { BaseResponseDto } from '../dto/base-response.dto';
+import { BaseResponseDto } from '../dtos/base-response.dto';
 import { AppException } from '../exceptions/app.exception';
 
 @Catch()

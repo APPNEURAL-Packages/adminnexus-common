@@ -1,4 +1,4 @@
-import { BaseResponseDto } from '../dto/base-response.dto';
+import { BaseResponseDto } from '../dtos/base-response.dto';
 
 export class ErrorResponse extends BaseResponseDto<null> {
   code?: string;

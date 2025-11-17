@@ -1,5 +1,5 @@
 // DTOs
-export * from './dto';
+export * from './dtos';
 
 // Enums
 export * from './enums';

@@ -1,4 +1,4 @@
-import { BaseResponseDto } from '../dto/base-response.dto';
+import { BaseResponseDto } from '../dtos/base-response.dto';
 import { RequestContext } from '../interfaces/request-context.interface';
 import { ApiExtraModels, ApiOkResponse } from '@nestjs/swagger';
 
